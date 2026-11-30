@@ -17,9 +17,11 @@ const serviceProvidersRef = collection(db, "prestadores");
 
 export async function createServiceProvider(serviceProvider) {
   const docRef = await addDoc(serviceProvidersRef, {
+    data: {
+      ...serviceProvider,
+    },
     createdAt: serverTimestamp(),
     lastUpdate: serverTimestamp(),
-    ...serviceProvider,
   });
 
   return {
@@ -44,7 +46,7 @@ export async function getServiceProviders() {
 }
 
 export function listenServiceProviders({ onChange, onError }) {
-  const q = query(serviceProvidersRef, orderBy("nomeFantasia", "asc"));
+  const q = query(serviceProvidersRef);
 
   return onSnapshot(
     q,

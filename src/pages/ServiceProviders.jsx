@@ -19,13 +19,11 @@ import ServiceProviderForm from "@/features/serviceProviders/components/ServiceP
 import { useServicesProviders } from "@/features/serviceProviders/hooks/useServiceProviders";
 import {
   AlertDialog,
-  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
-  AlertDialogTrigger,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 

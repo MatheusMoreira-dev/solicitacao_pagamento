@@ -73,10 +73,9 @@ function Expenses() {
 
       <Tabs className="px-8 mt-2 mb-4" defaultValues="pendentes">
         <TabsList>
-          <TabsTrigger value="pendentes">Pendentes</TabsTrigger>
-          <TabsTrigger value="atrasadas">Atrasadas</TabsTrigger>
-          <TabsTrigger value="solicitadas">Solicitadas</TabsTrigger>
-          <TabsTrigger value="pago">Pagas</TabsTrigger>
+          <TabsTrigger value="emAberto">Em aberto</TabsTrigger>
+          <TabsTrigger value="solicitado">Solicitado</TabsTrigger>
+          <TabsTrigger value="pago">Pago</TabsTrigger>
         </TabsList>
       </Tabs>
 

@@ -24,7 +24,7 @@ const badges = {
   ),
   pendente: (
     <Badge className="bg-yellow-500/10 text-yellow-600 focus-visible:ring-yellow-500/20 dark:bg-yellow-500/20 dark:focus-visible:ring-yellow-500/40 [a]:hover:bg-yellow-500/20">
-      Pendente
+      Em aberto
     </Badge>
   ),
   solicitado: (
@@ -46,15 +46,18 @@ function ExpenseItem({ expense, handlePaymentRequest }) {
     <Item
       variant="outline"
       size="sm"
-      className="relative overflow-hidden hover:scale-105 hover:ring-1 hover:ring-secondary transition-transform duration-300 cursor-pointer"
+      className="relative overflow-hidden hover:scale-105 hover:ring-1 hover:ring-secondary transition-transform duration-500 cursor-pointer"
     >
       <ItemHeader>
-        <Badge variant="outline">{expense.unidade?.nome || "SEDE"}</Badge>
-        {badges[expense.status] ?? badges.pendente}
+        <div className="flex gap-1">
+          <Badge variant="ghost">{expense.unidade?.nome || "SEDE"}</Badge>
+          {badges[expense.status] ?? badges.pendente}
+        </div>
       </ItemHeader>
 
       <ItemContent>
         <ItemTitle>{expense.prestador?.razaoSocial}</ItemTitle>
+
         {!paid ? (
           <p className="text-muted-foreground">{`${formatarMoedaPTBR(expense.paid || 0)} / ${formatarMoedaPTBR(expense.valorTotal)}`}</p>
         ) : (
@@ -68,7 +71,7 @@ function ExpenseItem({ expense, handlePaymentRequest }) {
           {!paid && (
             <Button onClick={handlePaymentRequest} variant="ghost" size="sm">
               <IoIosSend />
-              Solicitar
+              Solic.
             </Button>
           )}
         </div>
