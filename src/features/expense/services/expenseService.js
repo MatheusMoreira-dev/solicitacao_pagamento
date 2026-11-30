@@ -47,3 +47,7 @@ export function listenExpenses({ status, onChange, onError }) {
     onError,
   );
 }
+
+export function getPendingExpensesByServiceProvider({ idServiceProvider }) {
+  const constraints = [];
+}

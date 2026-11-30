@@ -9,6 +9,7 @@ export const ExpensesContext = createContext({});
 
 export function ExpensesProvider({ children }) {
   const [expenses, setExpenses] = useState([]);
+  const [status, setStatus] = useState("");
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
 

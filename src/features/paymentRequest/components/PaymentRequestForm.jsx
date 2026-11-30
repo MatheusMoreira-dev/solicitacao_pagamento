@@ -65,7 +65,7 @@ function PaymentRequestForm({
               itemToStringLabel={(item) => item?.nome ?? ""}
               items={selectOptions?.setores}
             >
-              <ComboboxInput placeholder="Selecione um setor"></ComboboxInput>
+              <ComboboxInput placeholder="Selecione o setor"></ComboboxInput>
               <ComboboxContent>
                 <ComboboxEmpty>Item não encontrado</ComboboxEmpty>
                 <ComboboxList>
@@ -96,7 +96,7 @@ function PaymentRequestForm({
               itemToStringLabel={(item) => item?.nome ?? ""}
               items={selectOptions?.solicitantes}
             >
-              <ComboboxInput placeholder="Selecione o nome do solicitante"></ComboboxInput>
+              <ComboboxInput placeholder="Selecione o solicitante"></ComboboxInput>
 
               <ComboboxContent>
                 <ComboboxEmpty>Item não encontrado</ComboboxEmpty>

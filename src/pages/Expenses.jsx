@@ -21,7 +21,6 @@ import { useExpenses } from "@/features/expense/hooks/useExpenses";
 
 function Expenses() {
   const { expenses, loading, addExpense } = useExpenses();
-
   const [formOpen, setFormOpen] = useState(false);
   const [formPayment, setFormPayment] = useState(false);
 

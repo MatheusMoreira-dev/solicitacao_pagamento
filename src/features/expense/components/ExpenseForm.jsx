@@ -64,7 +64,7 @@ function ExpenseForm({ initialData = emptyValues, onSubmit, onCancel }) {
               }
               items={servicesProviders}
             >
-              <ComboboxInput placeholder="Selecione o nome do solicitante"></ComboboxInput>
+              <ComboboxInput placeholder="Selecione o prestador"></ComboboxInput>
 
               <ComboboxContent>
                 <ComboboxEmpty>Item não encontrado</ComboboxEmpty>
@@ -97,7 +97,7 @@ function ExpenseForm({ initialData = emptyValues, onSubmit, onCancel }) {
               itemToStringLabel={(item) => item?.nome ?? ""}
               items={unidades}
             >
-              <ComboboxInput placeholder="Selecione uma Unidade"></ComboboxInput>
+              <ComboboxInput placeholder="Selecione a unidade"></ComboboxInput>
               <ComboboxContent>
                 <ComboboxEmpty>Item não encontrado</ComboboxEmpty>
                 <ComboboxList>
