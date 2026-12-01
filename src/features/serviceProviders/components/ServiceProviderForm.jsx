@@ -88,9 +88,8 @@ function ServiceProviderForm({
           Limpar
         </Button>
 
-        <Button type="submit" className="w-32">
-          {loading && <Spinner></Spinner>}
-          Salvar
+        <Button type="submit" className="w-32" disabled={loading}>
+          {loading ? <Spinner /> : "Salvar"}
         </Button>
       </div>
     </form>

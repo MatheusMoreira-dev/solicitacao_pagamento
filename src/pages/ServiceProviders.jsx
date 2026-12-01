@@ -29,6 +29,8 @@ import {
 
 function ServiceProviders() {
   const {
+    hasMore,
+    cursor,
     servicesProviders,
     loading,
     error,

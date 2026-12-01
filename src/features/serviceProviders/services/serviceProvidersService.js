@@ -17,9 +17,7 @@ const serviceProvidersRef = collection(db, "prestadores");
 
 export async function createServiceProvider(serviceProvider) {
   const docRef = await addDoc(serviceProvidersRef, {
-    data: {
-      ...serviceProvider,
-    },
+    ...serviceProvider,
     createdAt: serverTimestamp(),
     lastUpdate: serverTimestamp(),
   });

@@ -1,30 +1,77 @@
-import { createContext } from "react";
+import { createContext, useState, useEffect, useRef } from "react";
 
 import {
   createServiceProvider,
-  listenServiceProviders,
   deleteServiceProvider,
   updateServiceProvider,
 } from "../services/serviceProvidersService";
 
-import { useState, useEffect } from "react";
+import { getPaginated } from "@/services/firebase/firestore";
 
 export const ServicesProvidersContext = createContext({});
 
 export function ServicesProvidersProvider({ children }) {
   const [servicesProviders, setServicesProviders] = useState([]);
+  const [cursor, setCursor] = useState(null);
+  const [hasMore, setHasMore] = useState(true);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    const unsubscribeServicesProviders = listenServiceProviders({
-      onChange: (data) => setServicesProviders(data),
-      onError: (err) => console.log(err),
-    });
+  const loadingRef = useRef(false);
 
-    return () => {
-      unsubscribeServicesProviders();
-    };
+  async function loadMore() {
+    if (loadingRef.current) {
+      console.log("⏳ loadMore ignorado: já existe uma requisição");
+      return;
+    }
+
+    if (!hasMore) {
+      console.log("🛑 loadMore ignorado: não existem mais registros");
+      return;
+    }
+
+    loadingRef.current = true;
+    setLoading(true);
+
+    console.log("🔎 Buscando próxima página...");
+
+    try {
+      const {
+        items,
+        nextCursor,
+        hasMore: newHasMore,
+      } = await getPaginated({
+        path: "/prestadores",
+        cursor,
+        max: 20,
+      });
+
+      setCursor(nextCursor);
+      setHasMore(newHasMore);
+
+      setServicesProviders((prev) => {
+        const next = [...prev, ...items];
+
+        console.log("✅ Página carregada:", {
+          carregadosAgora: items.length,
+          totalCarregados: next.length,
+          hasMore: newHasMore,
+        });
+
+        return next;
+      });
+    } catch (err) {
+      console.error("❌ Erro ao carregar prestadores:", err);
+      setError(err);
+    } finally {
+      loadingRef.current = false;
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    console.log("🚀 Carregando primeira página...");
+    loadMore();
   }, []);
 
   async function addServiceProvider(serviceProvider) {
@@ -69,6 +116,9 @@ export function ServicesProvidersProvider({ children }) {
   return (
     <ServicesProvidersContext.Provider
       value={{
+        loadMore,
+        cursor,
+        hasMore,
         servicesProviders,
         loading,
         error,

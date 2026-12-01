@@ -13,10 +13,10 @@ import { FaRegTrashAlt } from "react-icons/fa";
 import { FiEdit } from "react-icons/fi";
 
 function ServiceProviderItem({ serviceProvider, onDelete, onEdit }) {
-  let title = serviceProvider?.data?.razaoSocial;
+  let title = serviceProvider?.razaoSocial;
 
-  if (serviceProvider?.data?.nomeFantasia)
-    title += " - " + serviceProvider?.data?.nomeFantasia;
+  if (serviceProvider?.nomeFantasia)
+    title += " - " + serviceProvider?.nomeFantasia;
 
   return (
     <Item
@@ -29,7 +29,7 @@ function ServiceProviderItem({ serviceProvider, onDelete, onEdit }) {
       </ItemHeader>
 
       <ItemContent>
-        <ItemDescription>{serviceProvider?.data?.cnpj}</ItemDescription>
+        <ItemDescription>{serviceProvider?.cnpj}</ItemDescription>
       </ItemContent>
 
       <ItemFooter>
