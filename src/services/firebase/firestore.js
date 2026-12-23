@@ -31,13 +31,6 @@ export async function getPaginated({ path, constraints = [], cursor, max }) {
     ? snapshot.docs[max - 1]
     : (snapshot.docs[snapshot.docs.length - 1] ?? null);
 
-  console.log("📄 Paginação:", {
-    recebidos: snapshot.docs.length,
-    retornados: items.length,
-    hasMore,
-    cursor: nextCursor?.id,
-  });
-
   return {
     items,
     nextCursor,

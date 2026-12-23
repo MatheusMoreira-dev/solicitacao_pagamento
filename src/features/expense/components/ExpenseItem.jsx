@@ -5,11 +5,13 @@ import {
   ItemFooter,
   ItemHeader,
   ItemTitle,
+  ItemActions,
 } from "../../../components/ui/item";
 
 import { Badge } from "../../../components/ui/badge";
 import { FaCheck } from "react-icons/fa6";
 import { IoIosSend } from "react-icons/io";
+import { FaRegTrashAlt } from "react-icons/fa";
 
 import { Button } from "../../../components/ui/button";
 import { GoAlertFill } from "react-icons/go";
@@ -49,32 +51,29 @@ function ExpenseItem({ expense, handlePaymentRequest }) {
       className="relative overflow-hidden hover:scale-105 hover:ring-1 hover:ring-secondary transition-transform duration-500 cursor-pointer"
     >
       <ItemHeader>
-        <div className="flex gap-1">
-          <Badge variant="ghost">{expense.unidade?.nome || "SEDE"}</Badge>
+        <div className="flex w-full justify-between">
           {badges[expense.status] ?? badges.pendente}
+          <Badge variant="ghost">{expense.unidade?.nome || "SEDE"}</Badge>
         </div>
       </ItemHeader>
 
       <ItemContent>
         <ItemTitle>{expense.prestador?.razaoSocial}</ItemTitle>
-
         {!paid ? (
-          <p className="text-muted-foreground">{`${formatarMoedaPTBR(expense.paid || 0)} / ${formatarMoedaPTBR(expense.valorTotal)}`}</p>
+          <p className="text-muted-foreground text-sm">{`${formatarMoedaPTBR(expense.paid || 0)} de ${formatarMoedaPTBR(expense.valorTotal)}`}</p>
         ) : (
-          <p className="text-muted-foreground">{`${formatarMoedaPTBR(expense.valorTotal)}`}</p>
+          <p className="text-muted-foreground text-sm">{`${formatarMoedaPTBR(expense.valorTotal)}`}</p>
         )}
-        <ItemDescription>{expense.descricao}</ItemDescription>
+
+        <ItemDescription className="mt-1">{expense.descricao}</ItemDescription>
       </ItemContent>
 
       <ItemFooter>
-        <div className="flex justify-end w-full">
-          {!paid && (
-            <Button onClick={handlePaymentRequest} variant="ghost" size="sm">
-              <IoIosSend />
-              Solic.
-            </Button>
-          )}
-        </div>
+        <ItemActions className="justify-end w-full">
+          <Button variant="destructive" size="icon">
+            <FaRegTrashAlt />
+          </Button>
+        </ItemActions>
       </ItemFooter>
     </Item>
   );

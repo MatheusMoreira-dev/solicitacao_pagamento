@@ -24,14 +24,16 @@ const emptyValues = {
 };
 
 const unidades = [
-  { nome: "SEDE", cnpj: "1" },
-  { nome: "HUC", cnpj: "2" },
-  { nome: "NAS", cnpj: "3" },
-  { nome: "LAGOA", cnpj: "4" },
+  { nome: "SEDE", cnpj: "07.583.396/0001-96" },
+  { nome: "NAS", cnpj: "25.001.332/0001-11" },
+  { nome: "HUC", cnpj: "25.001.332/0002-00" },
+  { nome: "LAGOA", cnpj: "25.001.332/0003-83" },
 ];
 
 function ExpenseForm({ initialData = emptyValues, onSubmit, onCancel }) {
-  const { servicesProviders } = useServicesProviders();
+  const { servicesProviders, hasMore, loading, loadMore } =
+    useServicesProviders();
+
   const { handleSubmit, control, reset } = useForm({
     defaultValues: emptyValues,
   });
@@ -39,7 +41,6 @@ function ExpenseForm({ initialData = emptyValues, onSubmit, onCancel }) {
   // Adiciona os dados iniciais nos campos do form
   useEffect(() => {
     const payload = { ...emptyValues, ...initialData };
-
     reset(payload);
   }, [initialData]);
 
@@ -68,7 +69,20 @@ function ExpenseForm({ initialData = emptyValues, onSubmit, onCancel }) {
 
               <ComboboxContent>
                 <ComboboxEmpty>Item não encontrado</ComboboxEmpty>
-                <ComboboxList>
+
+                <ComboboxList
+                  onScroll={(e) => {
+                    const element = e.currentTarget;
+
+                    const chegouAoFinal =
+                      element.scrollTop + element.clientHeight >=
+                      element.scrollHeight - 10;
+
+                    if (chegouAoFinal && hasMore && !loading) {
+                      loadMore();
+                    }
+                  }}
+                >
                   {(item) => (
                     <ComboboxItem key={item.cnpj} value={item}>
                       {item.nomeFantasia

@@ -66,6 +66,7 @@ function PaymentRequestForm({
               items={selectOptions?.setores}
             >
               <ComboboxInput placeholder="Selecione o setor"></ComboboxInput>
+
               <ComboboxContent>
                 <ComboboxEmpty>Item não encontrado</ComboboxEmpty>
                 <ComboboxList>

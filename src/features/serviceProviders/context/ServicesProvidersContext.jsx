@@ -20,20 +20,14 @@ export function ServicesProvidersProvider({ children }) {
   const loadingRef = useRef(false);
 
   async function loadMore() {
-    if (loadingRef.current) {
-      console.log("⏳ loadMore ignorado: já existe uma requisição");
-      return;
-    }
+    // Já está carregando mais itens
+    if (loadingRef.current) return;
 
-    if (!hasMore) {
-      console.log("🛑 loadMore ignorado: não existem mais registros");
-      return;
-    }
+    // Não tem mais nada o que carregar
+    if (!hasMore) return;
 
     loadingRef.current = true;
     setLoading(true);
-
-    console.log("🔎 Buscando próxima página...");
 
     try {
       const {
@@ -52,12 +46,6 @@ export function ServicesProvidersProvider({ children }) {
       setServicesProviders((prev) => {
         const next = [...prev, ...items];
 
-        console.log("✅ Página carregada:", {
-          carregadosAgora: items.length,
-          totalCarregados: next.length,
-          hasMore: newHasMore,
-        });
-
         return next;
       });
     } catch (err) {
@@ -70,7 +58,6 @@ export function ServicesProvidersProvider({ children }) {
   }
 
   useEffect(() => {
-    console.log("🚀 Carregando primeira página...");
     loadMore();
   }, []);
 

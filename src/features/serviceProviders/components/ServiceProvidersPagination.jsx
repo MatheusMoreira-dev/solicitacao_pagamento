@@ -17,20 +17,14 @@ function ServiceProvidersPagination({ serviceProviders, onDelete, onEdit }) {
       (entries) => {
         const entry = entries[0];
 
+        // Chegou ao fim da página
         if (entry.isIntersecting) {
           if (triggeredRef.current) return;
 
           triggeredRef.current = true;
-
-          console.log("📦 Sentinel alcançado → carregando mais");
-
           loadMore();
         } else {
-          // Só permite uma nova carga depois que
-          // o sentinel sair da área.
           triggeredRef.current = false;
-
-          console.log("⬆️ Sentinel saiu da área");
         }
       },
       {

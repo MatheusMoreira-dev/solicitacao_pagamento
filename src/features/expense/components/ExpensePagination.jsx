@@ -1,12 +1,4 @@
 import ExpenseItem from "@/features/expense/components/ExpenseItem";
-import {
-  Pagination,
-  PaginationContent,
-  PaginationItem,
-  PaginationLink,
-  PaginationNext,
-  PaginationPrevious,
-} from "@/components/ui/pagination";
 
 function ExpensePagination({ expenses, loading, handlePaymentRequest }) {
   return (
