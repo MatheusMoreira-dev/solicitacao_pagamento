@@ -18,6 +18,7 @@ import ExpensePagination from "@/features/expense/components/ExpensePagination";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import PaymentRequestForm from "@/features/paymentRequest/components/PaymentRequestForm";
 import { useExpenses } from "@/features/expense/hooks/useExpenses";
+import FiltersPanel from "@/features/expense/components/FiltersPanel";
 
 function Expenses() {
   const { expenses, loading, addExpense } = useExpenses();
@@ -39,45 +40,12 @@ function Expenses() {
 
   return (
     <div className="h-full min-h-0 flex flex-col">
-      <div className="shrink-0 px-8 py-2 flex w-full items-center gap-3 justify-between bg-background">
-        <InputGroup className="max-w-md">
-          <InputGroupInput placeholder="Search..." />
+      <FiltersPanel />
 
-          <InputGroupAddon>
-            <Search />
-          </InputGroupAddon>
-
-          {true && (
-            <>
-              <InputGroupAddon
-                align="inline-end"
-                onClick={() => handleSearch("")}
-              >
-                <InputGroupButton>
-                  <X></X>
-                </InputGroupButton>
-              </InputGroupAddon>
-
-              <InputGroupAddon align="inline-end">
-                {`${0} resultado${0 > 1 ? "s" : ""}`}
-              </InputGroupAddon>
-            </>
-          )}
-        </InputGroup>
-
-        <Button size="lg" onClick={() => handleFormOpen(true)}>
-          <PlusIcon></PlusIcon>
-          <span className="hidden md:inline">Cadastrar Despesa</span>
-        </Button>
-      </div>
-
-      <Tabs className="px-8 mt-2 mb-4" defaultValues="pendentes">
-        <TabsList>
-          <TabsTrigger value="emAberto">Em aberto</TabsTrigger>
-          <TabsTrigger value="solicitado">Solicitado</TabsTrigger>
-          <TabsTrigger value="pago">Pago</TabsTrigger>
-        </TabsList>
-      </Tabs>
+      <Button size="lg" onClick={() => handleFormOpen(true)}>
+        <PlusIcon></PlusIcon>
+        <span className="hidden md:inline">Cadastrar Despesa</span>
+      </Button>
 
       <ExpensePagination
         expenses={expenses}
