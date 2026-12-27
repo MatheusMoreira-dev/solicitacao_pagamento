@@ -12,7 +12,7 @@ function Header() {
   const simbol = user.displayName ?? user.email;
 
   return (
-    <header className="sticky top-0 h-14 bg-primary z-50 py-1 shrink-0 shadow-sm mb-5">
+    <header className="sticky top-0 h-14 bg-primary z-50 py-1 shrink-0 shadow-sm">
       <div className="flex items-center justify-between size-full mx-auto px-6 relative">
         <div className="size-full flex items-center">
           <img src={favicon} alt="" className="object-contain h-full" />

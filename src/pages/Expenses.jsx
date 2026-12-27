@@ -1,27 +1,43 @@
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-  InputGroupButton,
-} from "@/components/ui/input-group";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+
+import {
+  Accordion,
+  AccordionContent,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+
+import { Badge } from "@/components/ui/badge";
+
+import { FaDollarSign } from "react-icons/fa";
+
 import { Button } from "@/components/ui/button";
+
 import { PlusIcon, Search, X } from "lucide-react";
+
 import ExpenseForm from "@/features/expense/components/ExpenseForm";
-import { useState } from "react";
 import ExpensePagination from "@/features/expense/components/ExpensePagination";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import PaymentRequestForm from "@/features/paymentRequest/components/PaymentRequestForm";
-import { useExpenses } from "@/features/expense/hooks/useExpenses";
 import FiltersPanel from "@/features/expense/components/FiltersPanel";
 
+import { useExpenses } from "@/features/expense/hooks/useExpenses";
+import { useState } from "react";
+
 function Expenses() {
-  const { expenses, loading, addExpense } = useExpenses();
+  const ex = {
+    prestador: { razaoSocial: "Matheus", nomeFantasia: "Balões" },
+    paid: 1000,
+    valorTotal: 100000,
+  };
+
+  const expenses = new Array(20).fill(ex);
+
+  const { loading, addExpense } = useExpenses();
   const [formOpen, setFormOpen] = useState(false);
   const [formPayment, setFormPayment] = useState(false);
 
@@ -39,21 +55,37 @@ function Expenses() {
   }
 
   return (
-    <div className="h-full min-h-0 flex flex-col">
+    <div className="space-y-6">
       <FiltersPanel />
 
-      <Button size="lg" onClick={() => handleFormOpen(true)}>
-        <PlusIcon></PlusIcon>
-        <span className="hidden md:inline">Cadastrar Despesa</span>
-      </Button>
+      <Card className="shadow-xl">
+        <CardHeader className="flex gap-2 items-center">
+          <FaDollarSign />
+          <CardTitle>Despesas</CardTitle>
+          <Badge>{expenses.length}</Badge>
+        </CardHeader>
 
-      <ExpensePagination
-        expenses={expenses}
-        loading={loading}
-        handlePaymentRequest={handleFormPayment}
-      />
+        <CardContent>
+          <div className="flex flex-col gap-6">
+            <Button
+              className="ml-auto"
+              size="lg"
+              onClick={() => handleFormOpen(true)}
+            >
+              <PlusIcon></PlusIcon>
+              Cadastrar
+            </Button>
 
-      {/*Form Cadastrar Dívida*/}
+            <ExpensePagination
+              expenses={expenses}
+              loading={loading}
+              handlePaymentRequest={handleFormPayment}
+            />
+          </div>
+        </CardContent>
+      </Card>
+
+      {/*Form cadastro de despesa*/}
       <Dialog open={formOpen} onOpenChange={handleFormOpen}>
         <DialogContent className={"max-w-2xl! w-full!"}>
           <DialogHeader>
@@ -63,19 +95,6 @@ function Expenses() {
           </DialogHeader>
 
           <ExpenseForm onSubmit={handleSubmit} />
-        </DialogContent>
-      </Dialog>
-
-      {/*Form Cadastrar Pagamento*/}
-      <Dialog open={formPayment} onOpenChange={handleFormPayment}>
-        <DialogContent className={"max-w-2xl! w-full!"}>
-          <DialogHeader>
-            <DialogTitle className="text-primary-text font-bold text-xl">
-              Solicitar Pagamento
-            </DialogTitle>
-          </DialogHeader>
-
-          <PaymentRequestForm />
         </DialogContent>
       </Dialog>
     </div>

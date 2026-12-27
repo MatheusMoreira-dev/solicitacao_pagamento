@@ -4,7 +4,11 @@ import {
   ComboboxInput,
 } from "@/components/ui/combobox";
 
+import { Badge } from "@/components/ui/badge";
+
 import { Button } from "@/components/ui/button";
+
+import { Textarea } from "@/components/ui/textarea";
 
 import {
   Card,
@@ -24,9 +28,13 @@ import {
 } from "@/components/ui/select";
 
 import DatePickerWithRange from "@/components/DatePickerWithRange";
-import { form } from "motion/react-client";
+
+import { Field, FieldContent, FieldLabel } from "@/components/ui/field";
+
+import { FaFilter } from "react-icons/fa";
 
 const unidades = [
+  { cnpj: null, nome: "Todas" },
   { cnpj: "123", nome: "Sede" },
   { cnpj: "456", nome: "NAS - Lagoa" },
   { cnpj: "789", nome: "NAS - Pediatria" },
@@ -34,6 +42,7 @@ const unidades = [
 ];
 
 const status = [
+  { key: null, label: "Todos", icon: "", BadgeVariant: "" },
   { key: "em_aberto", label: "Em aberto", icon: "", badgeVariant: "" },
   { key: "cancelada", label: "Cancelada", icon: "", badgeVariant: "" },
   { key: "pago", label: "Pago", icon: "", badgeVariant: "" },
@@ -42,61 +51,94 @@ const status = [
 export default function FiltersPanel() {
   return (
     <form>
-      <Card className="w-full max-w-5xl mx-auto shadow-xl">
-        <CardContent className="grid grid-cols-3 gap-4">
+      <Card className="shadow-xl">
+        <CardHeader className="flex items-center gap-2">
+          <FaFilter />
+          <CardTitle>Filtros</CardTitle>
+          <Badge>5</Badge>
+        </CardHeader>
+
+        <CardContent className="grid grid-cols-3 gap-6">
           {/*Combobox do prestador*/}
-          <Combobox>
-            <ComboboxInput
-              placeholder="Buscar por prestador..."
-              className="col-span-3"
-            />
-          </Combobox>
+          <Field className="col-span-full">
+            <FieldLabel>Prestador</FieldLabel>
+
+            <FieldContent>
+              <Combobox>
+                <ComboboxInput placeholder="Buscar por prestador..." />
+              </Combobox>
+            </FieldContent>
+          </Field>
 
           {/*Select Unidades */}
-          <Select items={unidades}>
-            <SelectTrigger className="w-full">
-              <SelectValue />
-            </SelectTrigger>
+          <Field>
+            <FieldLabel>Unidade</FieldLabel>
 
-            <SelectContent>
-              <SelectGroup>
-                {unidades.map((item) => (
-                  <SelectItem key={item.cnpj} value={item.nome}>
-                    {item.nome}
-                  </SelectItem>
-                ))}
-              </SelectGroup>
-            </SelectContent>
-          </Select>
+            <FieldContent>
+              <Select items={unidades}>
+                <SelectTrigger className="w-full">
+                  <SelectValue />
+                </SelectTrigger>
+
+                <SelectContent>
+                  <SelectGroup>
+                    {unidades.map((item) => (
+                      <SelectItem key={item.cnpj} value={item.nome}>
+                        {item.nome}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+            </FieldContent>
+          </Field>
 
           {/*Select Status*/}
-          <Select items={status}>
-            <SelectTrigger className="w-full">
-              <SelectValue />
-            </SelectTrigger>
+          <Field>
+            <FieldLabel>Status</FieldLabel>
 
-            <SelectContent>
-              <SelectGroup>
-                {status.map((item) => (
-                  <SelectItem key={item.key} value={item.label}>
-                    {item.label}
-                  </SelectItem>
-                ))}
-              </SelectGroup>
-            </SelectContent>
-          </Select>
+            <FieldContent>
+              <Select items={status}>
+                <SelectTrigger className="w-full">
+                  <SelectValue />
+                </SelectTrigger>
 
-          {/*Intervalor de datas */}
-          <DatePickerWithRange />
+                <SelectContent>
+                  <SelectGroup>
+                    {status.map((item) => (
+                      <SelectItem key={item.key} value={item.label}>
+                        {item.label}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+            </FieldContent>
+          </Field>
+
+          {/*Intervalo de competência */}
+          <Field>
+            <FieldLabel>Data de Competência</FieldLabel>
+            <FieldContent>
+              <DatePickerWithRange />
+            </FieldContent>
+          </Field>
+
+          <Field className="col-span-full">
+            <FieldLabel>Descrição</FieldLabel>
+            <FieldContent>
+              <Textarea className="max-h-16" />
+            </FieldContent>
+          </Field>
         </CardContent>
 
         <CardFooter className="mt-5">
-          <div className="w-full max-w-sm mx-auto flex gap-2">
-            <Button variant="outline" className="flex-1 w-full">
-              Limpar
-            </Button>
+          <div className="w-full justify-end flex gap-2">
+            <Button variant="outline">Limpar</Button>
 
-            <Button className="flex-2 w-full">Buscar</Button>
+            <Button type="submit" className="w-60">
+              Filtrar
+            </Button>
           </div>
         </CardFooter>
       </Card>

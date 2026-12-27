@@ -48,7 +48,7 @@ function ExpenseItem({ expense, handlePaymentRequest }) {
     <Item
       variant="outline"
       size="sm"
-      className="relative overflow-hidden hover:scale-105 hover:ring-1 hover:ring-secondary transition-transform duration-500 cursor-pointer"
+      className="relative hover:ring-1 hover:ring-secondary transition-transform duration-500 cursor-pointer"
     >
       <ItemHeader>
         <div className="flex w-full justify-between">
