@@ -4,19 +4,20 @@ import {
   ComboboxInput,
 } from "@/components/ui/combobox";
 
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+
+import { Card, CardContent } from "@/components/ui/card";
+
 import { Badge } from "@/components/ui/badge";
 
 import { Button } from "@/components/ui/button";
 
 import { Textarea } from "@/components/ui/textarea";
-
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 
 import {
   Select,
@@ -50,98 +51,110 @@ const status = [
 
 export default function FiltersPanel() {
   return (
-    <form>
-      <Card className="shadow-xl">
-        <CardHeader className="flex items-center gap-2">
-          <FaFilter />
-          <CardTitle>Filtros</CardTitle>
-          <Badge>5</Badge>
-        </CardHeader>
+    <Card>
+      <CardContent>
+        <Accordion className="bg-transparent border-none">
+          <AccordionItem className="data-open:bg-transparent">
+            <AccordionTrigger className="p-0">
+              <div className="flex items-center gap-2">
+                <FaFilter />
+                <h1 className="font-heading text-base font-medium">Filtros</h1>
+                <Badge>5</Badge>
+              </div>
+            </AccordionTrigger>
 
-        <CardContent className="grid grid-cols-3 gap-6">
-          {/*Combobox do prestador*/}
-          <Field className="col-span-full">
-            <FieldLabel>Prestador</FieldLabel>
+            <AccordionContent className="py-4">
+              <form>
+                <div>
+                  <div className="grid grid-cols-3 gap-6">
+                    {/*Combobox do prestador*/}
+                    <Field className="col-span-full">
+                      <FieldLabel>Prestador</FieldLabel>
 
-            <FieldContent>
-              <Combobox>
-                <ComboboxInput placeholder="Buscar por prestador..." />
-              </Combobox>
-            </FieldContent>
-          </Field>
+                      <FieldContent>
+                        <Combobox>
+                          <ComboboxInput placeholder="Buscar por prestador..." />
+                        </Combobox>
+                      </FieldContent>
+                    </Field>
 
-          {/*Select Unidades */}
-          <Field>
-            <FieldLabel>Unidade</FieldLabel>
+                    {/*Select Unidades */}
+                    <Field>
+                      <FieldLabel>Unidade</FieldLabel>
 
-            <FieldContent>
-              <Select items={unidades}>
-                <SelectTrigger className="w-full">
-                  <SelectValue />
-                </SelectTrigger>
+                      <FieldContent>
+                        <Select items={unidades}>
+                          <SelectTrigger className="w-full">
+                            <SelectValue />
+                          </SelectTrigger>
 
-                <SelectContent>
-                  <SelectGroup>
-                    {unidades.map((item) => (
-                      <SelectItem key={item.cnpj} value={item.nome}>
-                        {item.nome}
-                      </SelectItem>
-                    ))}
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
-            </FieldContent>
-          </Field>
+                          <SelectContent>
+                            <SelectGroup>
+                              {unidades.map((item) => (
+                                <SelectItem key={item.cnpj} value={item.nome}>
+                                  {item.nome}
+                                </SelectItem>
+                              ))}
+                            </SelectGroup>
+                          </SelectContent>
+                        </Select>
+                      </FieldContent>
+                    </Field>
 
-          {/*Select Status*/}
-          <Field>
-            <FieldLabel>Status</FieldLabel>
+                    {/*Select Status*/}
+                    <Field>
+                      <FieldLabel>Status</FieldLabel>
 
-            <FieldContent>
-              <Select items={status}>
-                <SelectTrigger className="w-full">
-                  <SelectValue />
-                </SelectTrigger>
+                      <FieldContent>
+                        <Select items={status}>
+                          <SelectTrigger className="w-full">
+                            <SelectValue />
+                          </SelectTrigger>
 
-                <SelectContent>
-                  <SelectGroup>
-                    {status.map((item) => (
-                      <SelectItem key={item.key} value={item.label}>
-                        {item.label}
-                      </SelectItem>
-                    ))}
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
-            </FieldContent>
-          </Field>
+                          <SelectContent>
+                            <SelectGroup>
+                              {status.map((item) => (
+                                <SelectItem key={item.key} value={item.label}>
+                                  {item.label}
+                                </SelectItem>
+                              ))}
+                            </SelectGroup>
+                          </SelectContent>
+                        </Select>
+                      </FieldContent>
+                    </Field>
 
-          {/*Intervalo de competência */}
-          <Field>
-            <FieldLabel>Data de Competência</FieldLabel>
-            <FieldContent>
-              <DatePickerWithRange />
-            </FieldContent>
-          </Field>
+                    {/*Intervalo de competência */}
+                    <Field>
+                      <FieldLabel>Data de Competência</FieldLabel>
+                      <FieldContent>
+                        <DatePickerWithRange />
+                      </FieldContent>
+                    </Field>
 
-          <Field className="col-span-full">
-            <FieldLabel>Descrição</FieldLabel>
-            <FieldContent>
-              <Textarea className="max-h-16" />
-            </FieldContent>
-          </Field>
-        </CardContent>
+                    <Field className="col-span-full">
+                      <FieldLabel>Descrição</FieldLabel>
+                      <FieldContent>
+                        <Textarea className="max-h-16" />
+                      </FieldContent>
+                    </Field>
+                  </div>
 
-        <CardFooter className="mt-5">
-          <div className="w-full justify-end flex gap-2">
-            <Button variant="outline">Limpar</Button>
+                  <div className="mt-5">
+                    <div className="w-full justify-end flex gap-2">
+                      <Button variant="outline">Limpar</Button>
 
-            <Button type="submit" className="w-60">
-              Filtrar
-            </Button>
-          </div>
-        </CardFooter>
-      </Card>
-    </form>
+                      <Button type="submit" className="w-60">
+                        Filtrar
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
+      </CardContent>
+    </Card>
   );
 }

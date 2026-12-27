@@ -9,6 +9,7 @@ import {
 
 import {
   Accordion,
+  AccordionItem,
   AccordionContent,
   AccordionTrigger,
 } from "@/components/ui/accordion";
