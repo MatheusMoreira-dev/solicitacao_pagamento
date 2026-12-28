@@ -19,7 +19,7 @@ const emptyValues = {
   unidade: null,
   prestador: null,
   valorTotal: "",
-  dataPrazo: "",
+  dataCompetencia: new Date().toISOString().slice(0, 10),
   descricao: "",
 };
 
@@ -140,12 +140,12 @@ function ExpenseForm({ initialData = emptyValues, onSubmit, onCancel }) {
       />
 
       <Controller
-        name="dataPrazo"
+        name="dataCompetencia"
         rules={{ required: false, validate: () => {} }}
         control={control}
         render={({ field, fieldState }) => (
           <Field className="col-span-4">
-            <FieldLabel>Prazo</FieldLabel>
+            <FieldLabel>Competência</FieldLabel>
             <Input {...field} type="date"></Input>
           </Field>
         )}

@@ -36,9 +36,9 @@ function Expenses() {
     valorTotal: 100000,
   };
 
-  const expenses = new Array(20).fill(ex);
+  //const expenses = new Array(20).fill(ex);
 
-  const { loading, addExpense } = useExpenses();
+  const { expenses, loading, addExpense } = useExpenses();
   const [formOpen, setFormOpen] = useState(false);
   const [formPayment, setFormPayment] = useState(false);
 

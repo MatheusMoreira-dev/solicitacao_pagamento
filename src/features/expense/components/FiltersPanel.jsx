@@ -33,6 +33,8 @@ import DatePickerWithRange from "@/components/DatePickerWithRange";
 import { Field, FieldContent, FieldLabel } from "@/components/ui/field";
 
 import { FaFilter } from "react-icons/fa";
+import { useState } from "react";
+import { badges, ExpenseBadge } from "./ExpenseBadge";
 
 const unidades = [
   { cnpj: null, nome: "Todas" },
@@ -42,16 +44,30 @@ const unidades = [
   { cnpj: "534", nome: "HUC" },
 ];
 
-const status = [
-  { key: null, label: "Todos", icon: "", BadgeVariant: "" },
-  { key: "em_aberto", label: "Em aberto", icon: "", badgeVariant: "" },
-  { key: "cancelada", label: "Cancelada", icon: "", badgeVariant: "" },
-  { key: "pago", label: "Pago", icon: "", badgeVariant: "" },
-];
+const status = Object.values(badges);
 
 export default function FiltersPanel() {
+  const [filters, setFilters] = useState({
+    prestadorId: null,
+    unidade: null,
+    status: null,
+    dataInicial: null,
+    dataFinal: null,
+    descricao: null,
+  });
+
+  function handleSetFilter(key, value) {
+    const obj = { ...prev };
+    obj[key] = value;
+    setFilters(obj);
+  }
+
+  const enumarateFilters = Object.values(filters).filter(
+    (v) => v != null,
+  ).length;
+
   return (
-    <Card>
+    <Card className="shadow-xl">
       <CardContent>
         <Accordion className="bg-transparent border-none">
           <AccordionItem className="data-open:bg-transparent">
@@ -59,7 +75,7 @@ export default function FiltersPanel() {
               <div className="flex items-center gap-2">
                 <FaFilter />
                 <h1 className="font-heading text-base font-medium">Filtros</h1>
-                <Badge>5</Badge>
+                {enumarateFilters > 0 && <Badge>{enumarateFilters}</Badge>}
               </div>
             </AccordionTrigger>
 
@@ -115,7 +131,7 @@ export default function FiltersPanel() {
                             <SelectGroup>
                               {status.map((item) => (
                                 <SelectItem key={item.key} value={item.label}>
-                                  {item.label}
+                                  <ExpenseBadge status={item.key} />
                                 </SelectItem>
                               ))}
                             </SelectGroup>
