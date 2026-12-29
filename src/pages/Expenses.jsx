@@ -7,12 +7,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-import {
-  Accordion,
-  AccordionItem,
-  AccordionContent,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
 import { Badge } from "@/components/ui/badge";
 
@@ -64,18 +59,28 @@ function Expenses() {
           <FaDollarSign />
           <CardTitle>Despesas</CardTitle>
           <Badge>{expenses.length}</Badge>
+          <Button
+            className="ml-auto"
+            size="lg"
+            onClick={() => handleFormOpen(true)}
+          >
+            <PlusIcon></PlusIcon>
+            Cadastrar
+          </Button>
         </CardHeader>
 
         <CardContent>
           <div className="flex flex-col gap-6">
-            <Button
-              className="ml-auto"
-              size="lg"
-              onClick={() => handleFormOpen(true)}
+            <ToggleGroup
+              variant="outline"
+              type="single"
+              defaultValue="pendentes"
             >
-              <PlusIcon></PlusIcon>
-              Cadastrar
-            </Button>
+              <ToggleGroupItem value="todas">Todas</ToggleGroupItem>
+              <ToggleGroupItem value="pendentes">Pendentes</ToggleGroupItem>
+              <ToggleGroupItem value="pagas">Pagas</ToggleGroupItem>
+              <ToggleGroupItem value="canceladas">Canceladas</ToggleGroupItem>
+            </ToggleGroup>
 
             <ExpensePagination
               expenses={expenses}
