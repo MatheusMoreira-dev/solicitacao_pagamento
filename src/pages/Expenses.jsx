@@ -59,7 +59,7 @@ function Expenses() {
   return (
     <div>
       <div className="flex gap-6">
-        <Card className="shadow-xl">
+        <Card className="shadow-xl flex-3">
           <CardHeader className="flex gap-2 items-center">
             <FaDollarSign />
 
@@ -106,7 +106,7 @@ function Expenses() {
           </CardContent>
         </Card>
 
-        <div className="max-h-64">
+        <div className="max-h-64 flex-1 sticky top-16">
           <FiltersPanel2 />
         </div>
       </div>

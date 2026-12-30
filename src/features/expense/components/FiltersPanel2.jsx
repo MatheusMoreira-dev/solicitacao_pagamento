@@ -25,11 +25,12 @@ import {
 
 import DatePickerWithRange from "@/components/DatePickerWithRange";
 
+import { Badge } from "@/components/ui/badge";
+
 import { Field, FieldContent, FieldLabel } from "@/components/ui/field";
 
-import { FaFilter } from "react-icons/fa";
+import { FaFilter } from "react-icons/fa6";
 import { useState } from "react";
-import { badges, ExpenseBadge } from "./ExpenseBadge";
 
 const unidades = [
   { cnpj: null, nome: "Todas" },
@@ -38,8 +39,6 @@ const unidades = [
   { cnpj: "789", nome: "NAS - Pediatria" },
   { cnpj: "534", nome: "HUC" },
 ];
-
-const status = Object.values(badges);
 
 export default function FiltersPanel2() {
   const [filters, setFilters] = useState({
@@ -64,8 +63,10 @@ export default function FiltersPanel2() {
   return (
     <form>
       <Card className="shadow-xl">
-        <CardHeader>
+        <CardHeader className="flex gap-2 items-center">
+          <FaFilter />
           <CardTitle>Filtros</CardTitle>
+          <Badge>{5}</Badge>
         </CardHeader>
 
         <CardContent>
