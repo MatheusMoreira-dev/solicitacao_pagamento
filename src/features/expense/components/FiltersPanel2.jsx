@@ -1,0 +1,129 @@
+import {
+  Combobox,
+  ComboboxGroup,
+  ComboboxInput,
+} from "@/components/ui/combobox";
+
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+
+import { Button } from "@/components/ui/button";
+
+import {
+  Select,
+  SelectTrigger,
+  SelectGroup,
+  SelectContent,
+  SelectValue,
+  SelectItem,
+} from "@/components/ui/select";
+
+import DatePickerWithRange from "@/components/DatePickerWithRange";
+
+import { Field, FieldContent, FieldLabel } from "@/components/ui/field";
+
+import { FaFilter } from "react-icons/fa";
+import { useState } from "react";
+import { badges, ExpenseBadge } from "./ExpenseBadge";
+
+const unidades = [
+  { cnpj: null, nome: "Todas" },
+  { cnpj: "123", nome: "Sede" },
+  { cnpj: "456", nome: "NAS - Lagoa" },
+  { cnpj: "789", nome: "NAS - Pediatria" },
+  { cnpj: "534", nome: "HUC" },
+];
+
+const status = Object.values(badges);
+
+export default function FiltersPanel2() {
+  const [filters, setFilters] = useState({
+    prestadorId: null,
+    unidade: null,
+    status: null,
+    dataInicial: null,
+    dataFinal: null,
+    descricao: null,
+  });
+
+  function handleSetFilter(key, value) {
+    const obj = { ...prev };
+    obj[key] = value;
+    setFilters(obj);
+  }
+
+  const enumarateFilters = Object.values(filters).filter(
+    (v) => v != null,
+  ).length;
+
+  return (
+    <form>
+      <Card className="shadow-xl">
+        <CardHeader>
+          <CardTitle>Filtros</CardTitle>
+        </CardHeader>
+
+        <CardContent>
+          <div className="grid gap-6">
+            {/*Combobox do prestador*/}
+            <Field className="col-span-full">
+              <FieldLabel>Prestador</FieldLabel>
+
+              <FieldContent>
+                <Combobox>
+                  <ComboboxInput placeholder="Buscar por prestador..." />
+                </Combobox>
+              </FieldContent>
+            </Field>
+
+            {/*Select Unidades */}
+            <Field>
+              <FieldLabel>Unidade</FieldLabel>
+
+              <FieldContent>
+                <Select items={unidades}>
+                  <SelectTrigger className="w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+
+                  <SelectContent>
+                    <SelectGroup>
+                      {unidades.map((item) => (
+                        <SelectItem key={item.cnpj} value={item.nome}>
+                          {item.nome}
+                        </SelectItem>
+                      ))}
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
+              </FieldContent>
+            </Field>
+
+            {/*Intervalo de competência */}
+            <Field>
+              <FieldLabel>Data de Competência</FieldLabel>
+              <FieldContent>
+                <DatePickerWithRange />
+              </FieldContent>
+            </Field>
+          </div>
+        </CardContent>
+
+        <CardFooter>
+          <div className="w-full justify-end flex gap-2">
+            <Button variant="outline">Limpar</Button>
+
+            <Button type="submit" className="flex-2">
+              Filtrar
+            </Button>
+          </div>
+        </CardFooter>
+      </Card>
+    </form>
+  );
+}

@@ -15,11 +15,17 @@ import { FaDollarSign } from "react-icons/fa";
 
 import { Button } from "@/components/ui/button";
 
+import {
+  InputGroup,
+  InputGroupInput,
+  InputGroupAddon,
+} from "@/components/ui/input-group";
+
 import { PlusIcon, Search, X } from "lucide-react";
 
 import ExpenseForm from "@/features/expense/components/ExpenseForm";
 import ExpensePagination from "@/features/expense/components/ExpensePagination";
-import FiltersPanel from "@/features/expense/components/FiltersPanel";
+import FiltersPanel2 from "@/features/expense/components/FiltersPanel2";
 
 import { useExpenses } from "@/features/expense/hooks/useExpenses";
 import { useState } from "react";
@@ -51,45 +57,59 @@ function Expenses() {
   }
 
   return (
-    <div className="space-y-6">
-      <FiltersPanel />
+    <div>
+      <div className="flex gap-6">
+        <Card className="shadow-xl">
+          <CardHeader className="flex gap-2 items-center">
+            <FaDollarSign />
 
-      <Card className="shadow-xl">
-        <CardHeader className="flex gap-2 items-center">
-          <FaDollarSign />
-          <CardTitle>Despesas</CardTitle>
-          <Badge>{expenses.length}</Badge>
-          <Button
-            className="ml-auto"
-            size="lg"
-            onClick={() => handleFormOpen(true)}
-          >
-            <PlusIcon></PlusIcon>
-            Cadastrar
-          </Button>
-        </CardHeader>
+            <CardTitle>Despesas</CardTitle>
 
-        <CardContent>
-          <div className="flex flex-col gap-6">
-            <ToggleGroup
-              variant="outline"
-              type="single"
-              defaultValue="pendentes"
+            <Badge>{expenses.length}</Badge>
+
+            <Button
+              className="ml-auto"
+              size="lg"
+              onClick={() => handleFormOpen(true)}
             >
-              <ToggleGroupItem value="todas">Todas</ToggleGroupItem>
-              <ToggleGroupItem value="pendentes">Pendentes</ToggleGroupItem>
-              <ToggleGroupItem value="pagas">Pagas</ToggleGroupItem>
-              <ToggleGroupItem value="canceladas">Canceladas</ToggleGroupItem>
-            </ToggleGroup>
+              <PlusIcon></PlusIcon>
+              Cadastrar
+            </Button>
+          </CardHeader>
 
-            <ExpensePagination
-              expenses={expenses}
-              loading={loading}
-              handlePaymentRequest={handleFormPayment}
-            />
-          </div>
-        </CardContent>
-      </Card>
+          <CardContent>
+            <div className="flex flex-col gap-6">
+              <InputGroup className="max-w-lg">
+                <InputGroupInput placeholder="Pesquisar por descrição..." />
+                <InputGroupAddon>
+                  <Search />
+                </InputGroupAddon>
+              </InputGroup>
+
+              <ToggleGroup
+                variant="outline"
+                type="single"
+                defaultValue="pendentes"
+              >
+                <ToggleGroupItem value="todas">Todas</ToggleGroupItem>
+                <ToggleGroupItem value="pendentes">Pendentes</ToggleGroupItem>
+                <ToggleGroupItem value="pagas">Pagas</ToggleGroupItem>
+                <ToggleGroupItem value="canceladas">Canceladas</ToggleGroupItem>
+              </ToggleGroup>
+
+              <ExpensePagination
+                expenses={expenses}
+                loading={loading}
+                handlePaymentRequest={handleFormPayment}
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        <div className="max-h-64">
+          <FiltersPanel2 />
+        </div>
+      </div>
 
       {/*Form cadastro de despesa*/}
       <Dialog open={formOpen} onOpenChange={handleFormOpen}>

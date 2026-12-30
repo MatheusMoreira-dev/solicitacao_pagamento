@@ -6,7 +6,7 @@ export function MainLayout() {
     <div className="relative bg-background">
       <Header />
 
-      <main className="mx-auto w-full max-w-7xl p-8">
+      <main className="mx-auto w-full p-8">
         <Outlet />
       </main>
     </div>
