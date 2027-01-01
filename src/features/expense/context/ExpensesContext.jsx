@@ -42,15 +42,13 @@ export function ExpensesProvider({ children }) {
     }
   }
 
-  async function editExpense(id, data) {}
-
   return (
     <ExpensesContext.Provider
       value={{
         expenses,
         loading,
         error,
-        addExpense: addExpense,
+        addExpense,
       }}
     >
       {children}

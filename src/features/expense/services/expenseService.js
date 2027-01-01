@@ -6,6 +6,7 @@ import {
   where,
   orderBy,
   onSnapshot,
+  getDocs,
 } from "firebase/firestore";
 
 import { db } from "@/services/firebase/config";
@@ -17,13 +18,23 @@ export async function createExpense(expense) {
     createdAt: serverTimestamp(),
     lastUpdate: serverTimestamp(),
     ...expense,
-    status: "Em aberto",
+    status: "pendente",
   });
 
   return {
     id: docRef.id,
     ...expense,
   };
+}
+
+export async function getExpenses({ filters }) {
+  const constraints = [];
+
+  if (filters?.status) constraints.push(where("status", "==", filters.status));
+
+  const q = query(expensesRef, ...constraints);
+  const snapshot = await getDocs(q);
+  snapshot.docs.forEach((doc) => console.log(doc));
 }
 
 // Escuta todos os itens de um determinado status
@@ -46,8 +57,4 @@ export function listenExpenses({ status, onChange, onError }) {
     },
     onError,
   );
-}
-
-export function getPendingExpensesByServiceProvider({ idServiceProvider }) {
-  const constraints = [];
 }

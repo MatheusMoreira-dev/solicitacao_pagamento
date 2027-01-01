@@ -13,7 +13,7 @@ function App() {
   const { user } = useAuth();
 
   return (
-    <div>
+    <>
       {!user ? (
         <Login />
       ) : (
@@ -32,7 +32,7 @@ function App() {
           </ServicesProvidersProvider>
         </BrowserRouter>
       )}
-    </div>
+    </>
   );
 }
 

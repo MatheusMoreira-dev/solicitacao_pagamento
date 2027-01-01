@@ -51,7 +51,7 @@ const unidades = [
 
 const defaultValues = {
   prestadores: [],
-  unidade: "Todas",
+  unidade: "",
   dataCompetencia: {
     from: undefined,
     to: undefined,
@@ -135,7 +135,7 @@ export default function FiltersPanel2() {
                       items={unidades}
                     >
                       <SelectTrigger className="w-full">
-                        <SelectValue />
+                        <SelectValue placeholder="Selecione uma unidade..." />
                       </SelectTrigger>
 
                       <SelectContent>

@@ -31,24 +31,11 @@ import { useExpenses } from "@/features/expense/hooks/useExpenses";
 import { useState } from "react";
 
 function Expenses() {
-  const ex = {
-    prestador: { razaoSocial: "Matheus", nomeFantasia: "Balões" },
-    paid: 1000,
-    valorTotal: 100000,
-  };
-
-  //const expenses = new Array(20).fill(ex);
-
   const { expenses, loading, addExpense } = useExpenses();
   const [formOpen, setFormOpen] = useState(false);
-  const [formPayment, setFormPayment] = useState(false);
 
   function handleFormOpen(open) {
     setFormOpen(open);
-  }
-
-  function handleFormPayment(open) {
-    setFormPayment(open);
   }
 
   async function handleSubmit(values) {
@@ -57,14 +44,12 @@ function Expenses() {
   }
 
   return (
-    <div>
-      <div className="flex gap-6">
+    <>
+      <div className="flex gap-3 relative">
         <Card className="shadow-xl flex-3">
           <CardHeader className="flex gap-2 items-center">
             <FaDollarSign />
-
             <CardTitle>Despesas</CardTitle>
-
             <Badge>{expenses.length}</Badge>
 
             <Button
@@ -72,7 +57,7 @@ function Expenses() {
               size="lg"
               onClick={() => handleFormOpen(true)}
             >
-              <PlusIcon></PlusIcon>
+              <PlusIcon />
               Cadastrar
             </Button>
           </CardHeader>
@@ -97,16 +82,12 @@ function Expenses() {
                 <ToggleGroupItem value="canceladas">Canceladas</ToggleGroupItem>
               </ToggleGroup>
 
-              <ExpensePagination
-                expenses={expenses}
-                loading={loading}
-                handlePaymentRequest={handleFormPayment}
-              />
+              <ExpensePagination expenses={expenses} loading={loading} />
             </div>
           </CardContent>
         </Card>
 
-        <div className="max-h-64 flex-1 sticky top-16">
+        <div className="max-h-64 flex-1 sticky top-0">
           <FiltersPanel2 />
         </div>
       </div>
@@ -123,7 +104,7 @@ function Expenses() {
           <ExpenseForm onSubmit={handleSubmit} />
         </DialogContent>
       </Dialog>
-    </div>
+    </>
   );
 }
 
