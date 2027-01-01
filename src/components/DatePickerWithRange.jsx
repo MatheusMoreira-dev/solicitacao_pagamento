@@ -1,5 +1,7 @@
 import * as React from "react";
+import { useState } from "react";
 import { addDays, format } from "date-fns";
+import { ptBR } from "date-fns/locale";
 import { CalendarIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -11,11 +13,8 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 
-export default function DatePickerWithRange() {
-  const [date, setDate] = React.useState({
-    from: new Date(new Date().getFullYear(), 0, 20),
-    to: addDays(new Date(new Date().getFullYear(), 0, 20), 20),
-  });
+export default function DatePickerWithRange({ value, onChange }) {
+  const date = value || {};
 
   return (
     <Field className="mx-auto w-full">
@@ -27,28 +26,35 @@ export default function DatePickerWithRange() {
               id="date-picker-range"
               className="justify-start px-2.5 font-normal"
             >
-              <CalendarIcon data-icon="inline-start" />
+              <CalendarIcon
+                data-icon="inline-start"
+                className="text-muted-foreground"
+              />
               {date?.from ? (
                 date.to ? (
                   <>
-                    {format(date.from, "LLL dd, y")} -{" "}
-                    {format(date.to, "LLL dd, y")}
+                    {format(date.from, "dd/MM/yyyy", { locale: ptBR })} -{" "}
+                    {format(date.to, "dd/MM/yyyy", { locale: ptBR })}
                   </>
                 ) : (
-                  format(date.from, "LLL dd, y")
+                  format(date.from, "dd/MM/yyyy", { locale: ptBR })
                 )
               ) : (
-                <span>Pick a date</span>
+                <span className="text-muted-foreground">
+                  Selecione um intervalo
+                </span>
               )}
             </Button>
           }
         />
         <PopoverContent className="w-auto p-0" align="start">
           <Calendar
+            locale={ptBR}
             mode="range"
+            captionLayout="dropdown"
             defaultMonth={date?.from}
             selected={date}
-            onSelect={setDate}
+            onSelect={onChange}
             numberOfMonths={2}
           />
         </PopoverContent>

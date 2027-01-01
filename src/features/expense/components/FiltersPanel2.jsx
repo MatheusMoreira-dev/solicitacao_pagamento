@@ -50,18 +50,21 @@ const unidades = [
 ];
 
 const defaultValues = {
-  prestadores: null,
+  prestadores: [],
   unidade: "Todas",
-  dataCompetencia: null,
+  dataCompetencia: {
+    from: undefined,
+    to: undefined,
+  },
 };
 
 const nomes = ["Matheus", "Moreira", "Marcelino"];
 
 export default function FiltersPanel2() {
-  const { handleSubmit, control } = useForm({ defaultValues });
+  const { handleSubmit, control, reset } = useForm({ defaultValues });
 
   return (
-    <form>
+    <form onSubmit={handleSubmit((data) => console.log(data))}>
       <Card className="shadow-xl">
         <CardHeader className="flex gap-2 items-center">
           <FaFilter />
@@ -95,7 +98,7 @@ export default function FiltersPanel2() {
                           ))}
                         </ComboboxValue>
 
-                        <ComboboxChipsInput placeholder="Buscar por prestador..." />
+                        <ComboboxChipsInput placeholder="Filtrar por prestador..." />
                       </ComboboxChips>
 
                       <ComboboxContent>
@@ -118,41 +121,62 @@ export default function FiltersPanel2() {
             />
 
             {/*Select Unidades */}
-            <Field>
-              <FieldLabel>Unidade</FieldLabel>
+            <Controller
+              name="unidade"
+              control={control}
+              render={({ field, fieldState }) => (
+                <Field>
+                  <FieldLabel>Unidade</FieldLabel>
 
-              <FieldContent>
-                <Select items={unidades}>
-                  <SelectTrigger className="w-full">
-                    <SelectValue />
-                  </SelectTrigger>
+                  <FieldContent>
+                    <Select
+                      value={field.value}
+                      onValueChange={field.onChange}
+                      items={unidades}
+                    >
+                      <SelectTrigger className="w-full">
+                        <SelectValue />
+                      </SelectTrigger>
 
-                  <SelectContent>
-                    <SelectGroup>
-                      {unidades.map((item) => (
-                        <SelectItem key={item.cnpj} value={item.nome}>
-                          {item.nome}
-                        </SelectItem>
-                      ))}
-                    </SelectGroup>
-                  </SelectContent>
-                </Select>
-              </FieldContent>
-            </Field>
+                      <SelectContent>
+                        <SelectGroup>
+                          {unidades.map((item) => (
+                            <SelectItem key={item.cnpj} value={item.nome}>
+                              {item.nome}
+                            </SelectItem>
+                          ))}
+                        </SelectGroup>
+                      </SelectContent>
+                    </Select>
+                  </FieldContent>
+                </Field>
+              )}
+            />
 
             {/*Intervalo de competência */}
-            <Field>
-              <FieldLabel>Data de Competência</FieldLabel>
-              <FieldContent>
-                <DatePickerWithRange />
-              </FieldContent>
-            </Field>
+            <Controller
+              name="dataCompetencia"
+              control={control}
+              render={({ field, fieldState }) => (
+                <Field>
+                  <FieldLabel>Data de Competência</FieldLabel>
+                  <FieldContent>
+                    <DatePickerWithRange
+                      value={field.value}
+                      onChange={field.onChange}
+                    />
+                  </FieldContent>
+                </Field>
+              )}
+            />
           </div>
         </CardContent>
 
         <CardFooter>
           <div className="w-full justify-end flex gap-2">
-            <Button variant="outline">Limpar</Button>
+            <Button variant="outline" onClick={() => reset(defaultValues)}>
+              Limpar
+            </Button>
 
             <Button type="submit" className="flex-2">
               Filtrar
