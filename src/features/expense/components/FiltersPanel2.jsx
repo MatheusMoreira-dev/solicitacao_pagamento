@@ -1,7 +1,14 @@
 import {
   Combobox,
   ComboboxGroup,
-  ComboboxInput,
+  ComboboxChips,
+  ComboboxChip,
+  ComboboxValue,
+  ComboboxChipsInput,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxList,
+  ComboboxItem,
 } from "@/components/ui/combobox";
 
 import {
@@ -32,6 +39,8 @@ import { Field, FieldContent, FieldLabel } from "@/components/ui/field";
 import { FaFilter } from "react-icons/fa6";
 import { useState } from "react";
 
+import { Controller, useForm } from "react-hook-form";
+
 const unidades = [
   { cnpj: null, nome: "Todas" },
   { cnpj: "123", nome: "Sede" },
@@ -40,25 +49,16 @@ const unidades = [
   { cnpj: "534", nome: "HUC" },
 ];
 
+const defaultValues = {
+  prestadores: null,
+  unidade: "Todas",
+  dataCompetencia: null,
+};
+
+const nomes = ["Matheus", "Moreira", "Marcelino"];
+
 export default function FiltersPanel2() {
-  const [filters, setFilters] = useState({
-    prestadorId: null,
-    unidade: null,
-    status: null,
-    dataInicial: null,
-    dataFinal: null,
-    descricao: null,
-  });
-
-  function handleSetFilter(key, value) {
-    const obj = { ...prev };
-    obj[key] = value;
-    setFilters(obj);
-  }
-
-  const enumarateFilters = Object.values(filters).filter(
-    (v) => v != null,
-  ).length;
+  const { handleSubmit, control } = useForm({ defaultValues });
 
   return (
     <form>
@@ -72,15 +72,50 @@ export default function FiltersPanel2() {
         <CardContent>
           <div className="grid gap-6">
             {/*Combobox do prestador*/}
-            <Field className="col-span-full">
-              <FieldLabel>Prestador</FieldLabel>
+            <Controller
+              name="prestadores"
+              control={control}
+              render={({ field, fieldState }) => (
+                <Field className="col-span-full">
+                  <FieldLabel>Prestador</FieldLabel>
 
-              <FieldContent>
-                <Combobox>
-                  <ComboboxInput placeholder="Buscar por prestador..." />
-                </Combobox>
-              </FieldContent>
-            </Field>
+                  <FieldContent>
+                    <Combobox
+                      multiple
+                      items={nomes}
+                      value={field.value}
+                      onValueChange={field.onChange}
+                    >
+                      <ComboboxChips>
+                        <ComboboxValue>
+                          {field.value.map((item) => (
+                            <ComboboxChip key={item} value={item}>
+                              {item}
+                            </ComboboxChip>
+                          ))}
+                        </ComboboxValue>
+
+                        <ComboboxChipsInput placeholder="Buscar por prestador..." />
+                      </ComboboxChips>
+
+                      <ComboboxContent>
+                        <ComboboxEmpty>
+                          Nenhum resultado encontrado.
+                        </ComboboxEmpty>
+
+                        <ComboboxList>
+                          {(item) => (
+                            <ComboboxItem key={item} value={item}>
+                              {item}
+                            </ComboboxItem>
+                          )}
+                        </ComboboxList>
+                      </ComboboxContent>
+                    </Combobox>
+                  </FieldContent>
+                </Field>
+              )}
+            />
 
             {/*Select Unidades */}
             <Field>
